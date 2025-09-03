@@ -3,7 +3,10 @@
     "allow": [
       "Bash(npx create-next-app:*)",
       "Bash(npm install:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "mcp__git__git_log",
+      "mcp__git__git_show",
+      "mcp__git__git_diff"
     ],
     "deny": [],
     "ask": []
