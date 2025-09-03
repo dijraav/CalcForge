@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ts=$(date +"%Y-%m-%d_%H%M")
+topic="${1:-quick-fix}"
+file="docs/prompt-ledger/${ts}_${topic}.md"
+mkdir -p docs/prompt-ledger
+
+echo "🤖 AI Commit Helper"
+echo "=================="
+echo "Topic: $topic"
+echo "File: $file"
+echo ""
+echo "Paste your Claude prompt below (Ctrl-D when done):"
+echo "---"
+
+prompt=$(cat)
+
+diffstat=$(git diff --staged --name-status 2>/dev/null || echo "No staged changes")
+
+cat > "$file" <<EOF
+# Title: ${topic//-/ }
+Date: ${ts%_*}
+Scope: 
+Tags: []
+
+## Problem (1–2 lines)
+
+
+## Prompt I used
+\`\`\`
+$prompt
+\`\`\`
+
+## What Claude changed (diffstat)
+\`\`\`
+$diffstat
+\`\`\`
+
+## Before → After (tiny, surgical)
+**Before**
+\`\`\`
+\`\`\`
+
+**After**
+\`\`\`
+\`\`\`
+
+## Why it worked
+
+
+## Mini-prompt to reuse
+\`\`\`
+\`\`\`
+
+## Gotchas
+
+
+## Commit(s)
+- HEAD
+EOF
+
+echo ""
+echo "✅ Saved: $file"
+echo ""
+echo "📝 Next steps:"
+echo "1. Fill in the before/after code snippets"
+echo "2. Add scope and tags"
+echo "3. Explain why it worked"
+echo "4. Commit with: git commit -m 'type(scope): description [AI]'"
+echo "5. Optional: git notes add -m 'Full prompt: ...' HEAD"

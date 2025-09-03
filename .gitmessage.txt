@@ -1,0 +1,15 @@
+# <type>(scope): <subject> [AI]
+#
+# Why:
+# - <1 bullet on the problem or goal>
+#
+# Change:  
+# - <1-2 bullets on the key change>
+#
+# Followups:
+# - <optional next step>
+#
+# Types: feat, fix, docs, style, refactor, test, chore
+# Scope: auth, api, ui, db, config, etc.
+# Keep subject under 50 chars, use imperative mood
+# Add [AI] tag for Claude-assisted changes
